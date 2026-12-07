@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Devices{% endblock %}{% block breadcrumb %}Device intelligence{% endblock %}
+{% block content %}
+<div class="page-heading devices-heading">
+  <div><span class="eyebrow">SMART ENERGY · DEVICE INTELLIGENCE</span><h1>Know what powers your space.</h1><p>Estimate the cost of everyday appliances, room by room.</p></div>
+  {% if building %}<form class="select-building" method="get"><label for="deviceBuilding">Property</label><select name="building_id" id="deviceBuilding" onchange="this.form.submit()">{% for b in buildings %}<option value="{{b['id']}}" {% if b['id']==building['id'] %}selected{% endif %}>{{b['name']}}</option>{% endfor %}</select></form>{% endif %}
+</div>
+{% if not building %}<div class="empty-state panel"><div class="empty-illustration">⌂</div><h2>Start with a building</h2><p>Create your property first so each device and its cost can be saved to the correct space.</p><a class="btn primary" href="/buildings">Add building</a></div>
+{% else %}
+<section class="device-hero panel">
+  <div class="device-hero-label"><span class="live-dot"></span> ENERGY SNAPSHOT <span class="small-tag">MODELLED · NOT METERED</span></div>
+  <div class="device-total-label">Estimated device running cost / month</div>
+  <div class="device-hero-cost">{{device_data['total_cost']|money}}</div>
+  <div class="device-hero-secondary"><span>{{'%.1f'|format(device_data['total_kwh'])}} kWh / month</span><span>·</span><span>{{device_data['items']|length}} saved device{{'s' if device_data['items']|length !=1 else ''}}</span></div>
+  <div class="device-split">
+    <div class="device-split-item"><div class="split-mini-icon">⌂</div><span>Home</span><strong>{{device_data['home_cost']|money}}</strong></div>
+    <div class="device-split-item"><div class="split-mini-icon">▦</div><span>Workspace</span><strong>{{device_data['work_cost']|money}}</strong></div>
+  </div>
+</section>
+{% include 'meter_panel.html' %}
+<section class="panel device-rate-panel">
+  <div class="device-rate-copy"><div class="soft-mini-icon">＄</div><div><h3>Electricity rate for estimates</h3><p>Set the <b>variable cost per kWh</b> from your latest bill, including relevant per-kWh additions. Default CI$0.33 is illustrative only—not a live CUC rate.</p></div></div>
+  <form action="/devices/rate" method="post" class="device-rate-form"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="building_id" value="{{building['id']}}"><label for="rateDevice">CI$ / kWh</label><input id="rateDevice" name="device_rate" type="number" inputmode="decimal" step=".0001" min=".00001" max="100" value="{{'%.4f'|format(rate)}}" {% if not can_edit %}disabled{% endif %} required>{% if can_edit %}<button class="btn primary" type="submit">Update</button>{% endif %}</form>
+</section>
+<div class="device-main-grid">
+ <section class="device-collection">
+   <div class="device-section-heading"><div><span class="eyebrow">YOUR SPACE</span><h2>My devices</h2><p>Change quantities and schedules to match your actual use.</p></div>{% if device_data['items'] %}<a href="/devices/csv" class="btn muted">↓ Export CSV</a>{% endif %}</div>
+   {% if not device_data['items'] %}<div class="panel padded device-empty"><div class="device-empty-glyph">✧</div><h3>No devices added yet</h3><p>Pick an appliance from the library below to build your first energy estimate.</p><a class="btn primary" href="#device-library">Browse device library ↓</a></div>
+   {% else %}
+   {% for group, items in device_data['by_group'].items() %}
+   <div class="device-group-title"><span class="group-icon">{{ '⌂' if group[0]=='Home' else '▦' }}</span><h3>{{group[0]}} <span>/ {{group[1]}}</span></h3><small>{{items|length}} device{{'s' if items|length!=1 else ''}}</small></div>
+   <div class="device-saved-stack">
+     {% for d in items %}<article class="device-saved panel" data-device-id="{{d['id']}}">
+       <div class="device-saved-head"><div class="device-bubble">{{ '❄' if 'Cooling' in d['group_name'] else '◉' if 'tech' in d['group_name']|lower or 'equipment' in d['group_name']|lower else '⚡' }}</div><div class="device-saved-name"><h4>{{d['name']}}</h4><span>{{d['zone'] or d['group_name']}}{% if d['quantity']>1 %} · {{d['quantity']}} units{% endif %}</span></div><div class="device-saved-cost"><strong>{{d['monthly_kyd']|money}}</strong><small>/ month</small></div></div>
+       <div class="device-spec-row"><span><b>{{d['voltage']|number}}</b> V</span><span><b>{{d['watts']|number}}</b> W</span><span><b>{{'%.1f'|format(d['monthly_kwh'])}}</b> kWh/mo</span></div>
+       <details class="device-edit"><summary>Adjust usage & details <span>⌄</span></summary>
+         {% if can_edit %}<form action="/devices/{{d['id']}}/edit" method="post" class="device-edit-form device-calc-form" data-rate="{{rate}}"><input type="hidden" name="csrf" value="{{csrf}}"><div class="device-form-grid"><label class="wide">Device name<input name="name" value="{{d['name']}}" maxlength="100" required></label><label>Type<select name="segment"><option value="Home" {% if d['segment']=='Home' %}selected{% endif %}>Home</option><option value="Workspace" {% if d['segment']=='Workspace' %}selected{% endif %}>Workspace</option></select></label><label>Group<input name="group_name" value="{{d['group_name']}}" maxlength="60" required></label><label class="wide">Room or zone<input name="zone" value="{{d['zone']}}" placeholder="e.g. Kitchen, Meeting room" maxlength="80"></label><label>Voltage (V)<input name="voltage" type="number" min="1" max="600" step=".1" value="{{d['voltage']}}" required></label><label>Power draw (W)<input name="watts" data-calc="watts" type="number" min="0" max="100000" step=".1" value="{{d['watts']}}" required></label><label>Hours / day<input name="hours_day" data-calc="hours" type="number" min="0" max="24" step=".1" value="{{d['hours_day']}}" required></label><label>Days / month<input name="days_month" data-calc="days" type="number" min="0" max="31" step=".1" value="{{d['days_month']}}" required></label><label>Load factor (%)<input name="duty_pct" data-calc="duty" type="number" min="0" max="100" step="1" value="{{'%.0f'|format(d['duty_factor']*100)}}" required></label><label>Quantity<input name="quantity" data-calc="quantity" type="number" min="1" max="10000" step="1" value="{{d['quantity']}}" required></label></div><div class="device-live-preview">Calculated monthly <strong data-calc-result>{{d['monthly_kyd']|money}}</strong></div><button class="btn primary" type="submit">Save device</button></form><form method="post" action="/devices/{{d['id']}}/delete" class="device-delete-form" onsubmit="return confirm('Remove this device?')"><input type="hidden" name="csrf" value="{{csrf}}"><button type="submit">Remove device</button></form>
+         {% else %}<p class="hint">Your account has view-only access.</p>{% endif %}
+       </details>
+     </article>{% endfor %}
+   </div>
+   {% endfor %}
+   {% endif %}
+ </section>
+ <aside class="device-side">
+   <div class="panel padded device-explainer"><div class="soft-mini-icon">✦</div><h3>How your estimate works</h3><p><b>kWh = (watts ÷ 1,000) × hours/day × days/month × load factor × quantity</b></p><p>Estimated monthly cost = kWh × your chosen CI$/kWh rate.</p><div class="micro-callout">An air conditioner, refrigerator or heater may cycle on and off. The load factor estimates the percentage of rated operating power actually used while scheduled.</div><p class="micro-note">Voltage shows supply compatibility; it does <b>not</b> determine consumption by itself. Replace example values with equipment labels, energy-label kWh or measured plug/circuit usage.</p></div>
+   <div class="panel padded device-explainer"><h3>Accuracy checklist</h3><div class="accuracy-line"><span>1</span> Check the appliance input watts (W)</div><div class="accuracy-line"><span>2</span> Enter its realistic operating schedule</div><div class="accuracy-line"><span>3</span> Adjust compressor/heater load factor</div><div class="accuracy-line"><span>4</span> Update the per-kWh rate from your bill</div><p class="micro-note">Device costs exclude fixed monthly facilities charges, non-linear bill adjustments, and commercial peak-demand charges unless already reflected in your chosen rate. They are <b>not</b> a complete bill estimate.</p></div>
+ </aside>
+</div>
+<section id="device-library" class="device-library">
+  <div class="device-section-heading"><div><span class="eyebrow">EXPLORE & ADD</span><h2>Device library</h2><p>Illustrative starting points. Actual models vary widely.</p></div></div>
+  <div class="device-library-tools"><div class="segment-toggle" role="group" aria-label="Filter device type"><button type="button" class="segment-button is-active" data-segment="Home">⌂ Home</button><button type="button" class="segment-button" data-segment="Workspace">▦ Workspace</button></div><input class="device-search" type="search" id="deviceSearch" placeholder="Search appliances…" aria-label="Search devices"></div>
+  <div class="device-catalog-grid">
+    {% for item in catalog %}<article class="panel device-catalog-card" data-segment="{{item['segment']}}" data-search="{{(item['name'] ~ ' ' ~ item['group'])|lower}}">
+       <div class="catalog-card-top"><div class="catalog-bubble">{% if 'Cooling' in item['group'] %}❄{% elif 'Kitchen' in item['group'] %}◉{% elif 'Laundry' in item['group'] %}◎{% elif 'Lighting' in item['group'] %}☀{% else %}⚡{% endif %}</div><span class="catalog-group">{{item['group']}}</span></div><h3>{{item['name']}}</h3><div class="catalog-spec"><span>{{item['voltage']}} V</span><span>·</span><span>{{item['watts']|number}} W</span></div><p class="catalog-range">Example range: {{item['watt_range']}}</p><p class="catalog-schedule">{{item['hours_day']}}h/day · {{item['days_month']}} days/month · {{'%.0f'|format(item['duty_factor']*100)}}% load</p><p class="catalog-cost">{{((item['watts']*item['hours_day']*item['days_month']*item['duty_factor']/1000)*rate)|money}} <small>/ month*</small></p>
+       <p class="catalog-note">{{item['note']}}</p>
+       {% if can_edit %}<form method="post" action="/devices" class="catalog-add"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="building_id" value="{{building['id']}}"><input type="hidden" name="preset_key" value="{{item['key']}}"><button class="btn muted" type="submit">+ Add to my devices</button></form>{% endif %}
+    </article>{% endfor %}
+  </div><p class="device-library-footnote">* Estimated at your selected per-kWh rate and each preset's illustrative usage schedule. Equipment input voltage is nominal for common Cayman installations; verify your own model's nameplate and circuit. <a href="https://onlineservices.cuc-cayman.com/hc/en-us/articles/7227102242450-Standard-Billing-Rates-Effective-June-1-2026" target="_blank" rel="noopener">CUC rates ↗</a></p>
+  {% if can_edit %}<details class="panel custom-device-panel"><summary>＋ Add a custom device <span>⌄</span></summary><form method="post" action="/devices" class="device-edit-form device-calc-form" data-rate="{{rate}}"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="building_id" value="{{building['id']}}"><div class="device-form-grid"><label class="wide">Device name<input name="name" required placeholder="e.g. Pool pump" maxlength="100"></label><label>Type<select name="segment"><option>Home</option><option>Workspace</option></select></label><label>Group<input name="group_name" value="Other" required maxlength="60"></label><label class="wide">Room or zone<input name="zone" placeholder="e.g. Garden, Reception" maxlength="80"></label><label>Voltage (V)<input type="number" name="voltage" min="1" max="600" value="120" required></label><label>Power (W)<input type="number" data-calc="watts" name="watts" min="0" max="100000" value="100" step=".1" required></label><label>Hours / day<input type="number" data-calc="hours" name="hours_day" min="0" max="24" value="2" step=".1" required></label><label>Days / month<input type="number" data-calc="days" name="days_month" min="0" max="31" value="30" step=".1" required></label><label>Load factor (%)<input type="number" data-calc="duty" name="duty_pct" min="0" max="100" value="100" required></label><label>Quantity<input type="number" data-calc="quantity" name="quantity" min="1" max="10000" value="1" required></label></div><div class="device-live-preview">Calculated monthly <strong data-calc-result>—</strong></div><button type="submit" class="btn primary">Add custom device</button></form></details>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

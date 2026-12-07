@@ -1,0 +1,41 @@
+/* Wick v5 — airy product language with reduced motion accessibility */
+:root{--wu-cobalt:#2775f6;--wu-mint:#5ae0c1;--wu-ink:#102236}
+.ws-page{--ws-ink:#142a3d;--ws-line:#e9eef4;--ws-blue:#1478ee}
+.ws-hello{margin-bottom:27px}
+.ws-hello h1{font-weight:820;letter-spacing:-.065em}
+.ws-meter{background:radial-gradient(circle at 74% 0%,#3b7e9d55,transparent 40%),linear-gradient(135deg,#122638 3%,#102f45 58%,#143c52);border:1px solid #ffffff20;box-shadow:0 22px 60px #1839532b}
+.ws-meter .ws-ring{background:conic-gradient(#73e5ce 0 64%,#ffffff20 64% 100%);box-shadow:0 0 35px #58e8c421}
+.ws-card{box-shadow:0 12px 36px #12314f0a}
+.ws-button{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .22s,box-shadow .22s}
+.ws-scope-switch a.selected{box-shadow:0 5px 20px #19395614}
+.wu-intelligence{margin:27px 0 18px}
+.wu-intel-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:15px}
+.wu-intel-header h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:8px 0;letter-spacing:-.05em}
+.wu-intel-header p{font-size:12px;color:#8b9dad;margin:0}
+.wu-export{display:inline-flex;align-items:center;justify-content:center;background:#ebf3ff;color:#1269cc;border-radius:13px;padding:12px 15px;text-decoration:none;font-size:12px;font-weight:770;flex-shrink:0}
+.wu-export:hover{background:#dcecff}
+.wu-intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:stretch}
+.wu-intel-grid .ws-card{margin:0;min-width:0}
+.wu-intel-grid .ws-card h3{font-size:21px;letter-spacing:-.045em;margin:8px 0 21px}
+.wu-breakdown-row{margin:14px 0 0}
+.wu-breakdown-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:7px}
+.wu-breakdown-label>span{color:#64788b;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wu-breakdown-label b{font-size:12px;font-variant-numeric:tabular-nums;flex-shrink:0}
+.wu-breakdown-label small{font-size:10px;font-weight:500;color:#91a0ae}
+.wu-track{height:8px;background:#edf2f7;border-radius:99px;overflow:hidden}
+.wu-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#277af7,#66d8cb);transition:width .3s}
+.wu-fineprint{font-size:11px!important;color:#8ea0af!important;line-height:1.55;margin-top:19px!important}
+.wu-lab label{font-size:11px;font-weight:720;color:#7a8d9f;display:block;margin:13px 0 8px}
+.wu-lab select{display:block;width:100%;background:#f8fbff;color:#18344c;padding:13px 14px;border-radius:12px;border:1px solid #e6edf5;font:inherit;font-size:13px}
+.wu-slider-title{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.wu-slider-title strong{color:#1478ee}
+.wu-lab input[type=range]{display:block;width:100%;accent-color:#1379f9;cursor:pointer;margin:14px 0 19px}
+.wu-savings-results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wu-savings-results>div{padding:16px 14px;border-radius:16px;background:#f3f9fd;border:1px solid #e8f3f9}
+.wu-savings-results small{display:block;color:#8ba0b0;font-size:10px;margin-bottom:8px}
+.wu-savings-results strong{font-size:clamp(18px,2.7vw,25px);font-weight:820;letter-spacing:-.045em;color:#126bb9}
+.ws-page :focus-visible{outline:3px solid #71b9ff;outline-offset:3px}
+@media(max-width:860px){.wu-intel-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.wu-intel-header{align-items:flex-start;flex-wrap:wrap}.wu-export{width:100%}.wu-intel-grid .ws-card{padding:20px}.wu-intelligence{margin-top:19px}}
+@media(prefers-reduced-motion:reduce){.ws-page *,.ws-page *::before,.ws-page *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.sidebar .brand-accent,.mobile-brand-light{margin-left:4px}

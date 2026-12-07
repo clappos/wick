@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block public_content %}
+<div class="auth-screen">
+  <div class="auth-promo"><div class="promo-inner"><div class="brand promo-brand"><span class="brand-mark">⚡</span><span>CAYMAN<span class="brand-accent">ENERGY</span><small>AI INTELLIGENCE</small></span></div><div class="promo-copy"><span class="eyebrow white">ENERGY MADE INTELLIGENT</span><h1>Take control of<br><em>every kilowatt.</em></h1><p>Smarter energy decisions for a brighter, more efficient Cayman Islands.</p><div class="promo-pill">✦ Insights &nbsp; • &nbsp; Forecasting &nbsp; • &nbsp; Savings</div></div><div class="promo-bottom">Built for the Cayman Islands. Designed to grow.</div></div></div>
+  <div class="auth-panel"><div class="auth-form"><div class="auth-heading"><span class="icon-tile">⚡</span><h2>{{'Create your workspace' if mode=='register' else 'Welcome back'}}</h2><p>{{'Start analyzing electricity costs in minutes.' if mode=='register' else 'Log in to your energy intelligence dashboard.'}}</p></div>
+    {% if error %}<div class="alert danger">{{error}}</div>{% endif %}
+    <form method="post" action="/{{mode}}" class="form-grid"><input type="hidden" name="csrf" value="{{csrf}}">
+      {% if mode=='register' %}
+      <label>Full name<input name="name" placeholder="Your full name" maxlength="100" required autocomplete="name"></label>
+      <label>Business / organization<input name="company" placeholder="e.g. Seven Mile Properties" maxlength="150" required></label>
+      {% endif %}
+      <label>Email address<input type="email" name="email" placeholder="you@company.com" required autocomplete="email"></label>
+      <label>Password<input type="password" name="password" placeholder="{% if mode=='register' %}At least 10 characters{% else %}Your password{% endif %}" minlength="10" required autocomplete="{{'new-password' if mode=='register' else 'current-password'}}"></label>
+      <button class="btn primary full" type="submit">{{'Create account' if mode=='register' else 'Sign in'}} <span>→</span></button>
+    </form>
+    <div class="auth-switch">{% if mode=='register' %}Already have an account? <a href="/login">Sign in</a>{% else %}New to Wick? <a href="/register">Create an account</a>{% endif %}</div>
+    <p class="auth-disclaimer">Private pilot application. Use example data while evaluating; production security review required before use with sensitive customer records.</p>
+  </div></div>
+</div>
+{% endblock %}

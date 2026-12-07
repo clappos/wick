@@ -1,0 +1,48 @@
+
+/* Wick v8: a unified, accessible design layer; existing controls and functionality are unchanged. */
+:root{--wick-ink:#20392f;--wick-forest:#142f24;--wick-lime:#d2eb9d;--wick-fog:#f7f8f4;--wick-border:#e2e9de;--wick-shadow:0 14px 36px rgba(23,54,30,.06);--page:#f7f8f4;--shadow:var(--wick-shadow)}
+body{background:#f7f8f4;color:#20392f}
+.app-shell{background:#f7f8f4}
+.sidebar{background:#fbfcf9!important;border-color:#e2eadc!important}
+.brand{font-size:24px!important;letter-spacing:-.07em!important;color:#183a29!important}
+.brand-mark,.mobile-brand-mark{background:#173e2c!important;color:#d7efaa!important;border-radius:11px!important;box-shadow:none!important;font-weight:800!important;font-size:19px!important}
+.brand-accent,.mobile-brand-light{color:#214e35!important}
+.workspace{background:#eef3e9!important;border-color:#dfe9d9!important}
+.workspace-avatar{background:#d1e3c9!important;color:#315941!important}
+.nav-item{border-radius:13px!important;color:#718373!important}
+.nav-item.active{background:#e4efdf!important;color:#254a33!important;font-weight:750}
+.nav-item:hover{background:#edf3e9!important;color:#254a33!important}
+.topbar{background:rgba(250,252,248,.91)!important;border-color:#e4ebe1!important;backdrop-filter:blur(15px)}
+.mobile-brand{color:#163a2a!important;font-weight:800!important;letter-spacing:-.05em}
+.user-bubble{background:#dbe9d4!important;color:#224f32!important}
+.content{max-width:1400px}
+.ws-hello h1{letter-spacing:-.065em!important;color:#213f30}
+.ws-eyebrow{color:#557b5b!important}
+.ws-scope-switch{background:#e8efe5!important;border:1px solid #dce6d8!important;border-radius:21px!important}
+.ws-scope-switch a.selected{background:white!important;border-radius:16px!important;box-shadow:0 7px 19px #1d402610!important}
+.ws-card,.ws-devices,.ws-library,.panel{background:#fff;border-color:#e7eee3!important;box-shadow:var(--wick-shadow)!important;border-radius:23px!important}
+.ws-meter{background:radial-gradient(circle at 80% 15%,#365b40,transparent 40%),linear-gradient(135deg,#142e24,#1d4931)!important;box-shadow:0 20px 50px #193f2b24!important;border-radius:27px!important}
+.ws-meter-label{color:#d7edb5!important}.ws-meter-top p{color:#bdd1c1!important}
+.ws-ring{background:conic-gradient(#bfe29c,#bfe29c 80%,#ffffff30 80%)!important}
+.ws-ring>div{background:#234a36!important}
+.ws-space-heading .ws-indicator{background:#e7f1df!important;color:#547a54!important}
+.ws-button:not(.subtle):not(.light),.ws-progress i{background:#2d6746!important;color:#fff!important}
+.ws-progress{background:#e6eee3!important}
+.wu-climate,.wu-advisor{border:1px solid #e4eadf!important}
+.wu-climate-icon{background:#fff1d8!important}
+.wu-location{background:#eef5e8!important;border-color:#deebd4!important}
+.wu-weather-btn{background:#2d6041!important}
+.wu-weather-btn.secondary{color:#2d6041!important;background:#fff!important}
+.ws-library input:focus,.ws-library select:focus{border-color:#779e78!important}
+.wick-quick{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.wick-quick a{padding:10px 14px;border-radius:99px;background:#fff;border:1px solid #e0e8dd;font-size:11px;font-weight:720;color:#54725b;transition:background .2s}
+.wick-quick a:hover{background:#204a33;color:#fff}
+.wick-glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0 22px}
+.wick-glance>div{background:#fff;border:1px solid #e4ebdf;box-shadow:0 8px 24px #21472a08;border-radius:21px;padding:19px 20px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.wick-glance small{font-size:10px;color:#748a73;font-weight:780;letter-spacing:.1em}
+.wick-glance strong{font-size:clamp(23px,3vw,31px);letter-spacing:-.055em;color:#21442e;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wick-glance span{font-size:10px;color:#879788}
+.footer{border-top:1px solid #e0e7da!important;color:#8d9b88!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media(max-width:720px){.wick-quick{gap:6px}.wick-quick a{padding:9px 11px;font-size:10px}.wick-glance{gap:7px}.wick-glance>div{border-radius:14px;padding:12px 9px;gap:7px}.wick-glance small{font-size:8px;letter-spacing:0}.wick-glance strong{font-size:clamp(15px,4.4vw,22px)}.wick-glance span{font-size:9px}.ws-meter{border-radius:24px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

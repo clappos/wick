@@ -1,0 +1,39 @@
+<section class="meter-card" aria-label="Running estimated electricity meter" data-running-meter data-max-watts="{{ max_meter_watts }}" data-building-id="{{building['id']}}">
+  <div class="meter-head">
+    <div><span class="meter-kicker"><i class="pulse-light {% if not meter['running'] %}is-paused{% endif %}"></i> {{'ESTIMATING NOW' if meter['running'] else 'TRACKING PAUSED'}}</span><h3>Your running meter</h3><p>Power estimated from devices you mark as on.</p></div>
+    <span class="meter-estimate-label">SIMULATED · NOT CUC LIVE DATA</span>
+  </div>
+  <div class="meter-middle">
+    <div class="meter-power-block"><span class="meter-power-label">Estimated power right now</span><div class="meter-power"><strong id="meter-kw">{{'%.2f'|format(meter['kw'])}}</strong><span>kW</span></div><p><span id="meter-on-count">{{meter['on_count']}}</span> of {{meter['device_count']}} saved devices on <span class="meter-separator">·</span> <span id="meter-hourly">CI${{'%.3f'|format(meter['hourly_cost'])}}</span>/hour</p></div>
+    <div class="meter-dial" role="img" aria-label="Estimated active load as a percentage of saved devices' maximum modelled draw" style="--meter-fill:{{ (100 * meter['watts'] / max_meter_watts) if max_meter_watts else 0 }}%"><div class="meter-dial-core"><span>ACTIVE LOAD</span><strong id="meter-pct">{{ ((100 * meter['watts']/max_meter_watts) if max_meter_watts else 0)|round|int }}%</strong><small>of saved device load</small></div></div>
+  </div>
+  <div class="meter-divider"></div>
+  <div class="meter-stats">
+    <div><span>Energy since start</span><strong id="meter-kwh">{{'%.5f'|format(meter['kwh'])}} <small>kWh</small></strong></div>
+    <div><span>Estimated cost</span><strong id="meter-cost">CI${{'%.4f'|format(meter['cost'])}}</strong></div>
+    <div><span>Active tracking time</span><strong id="meter-elapsed">—</strong></div>
+  </div>
+  <div class="meter-actions">
+    {% if can_edit %}
+      <form method="post" action="/meter/{{'pause' if meter['running'] else 'start'}}"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="building_id" value="{{building['id']}}"><input type="hidden" name="back" value="{{meter_back}}"><button type="submit" class="meter-start">{{'Ⅱ Pause tracking' if meter['running'] else '▶ Start tracking'}}</button></form>
+      <form method="post" action="/meter/reset" onsubmit="return confirm('Reset the running estimate for this property?')"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="building_id" value="{{building['id']}}"><input type="hidden" name="back" value="{{meter_back}}"><button type="submit" class="meter-reset">Reset total</button></form>
+    {% endif %}
+    <span>Costs use your selected CI$/kWh rate. No fixed or demand fees.</span>
+  </div>
+</section>
+{% if devices %}
+<section class="quick-devices panel">
+  <div class="quick-head"><div><h3>Control your devices</h3><p>Manually switch devices on or off to change the modeled running load.</p></div><a href="/devices?building_id={{building['id']}}">Manage devices →</a></div>
+  <div class="quick-grid">
+  {% for d in devices[:8] %}
+    <div class="quick-device"><div class="quick-device-icon">{{'❄' if 'Cooling' in d['group_name'] else '◉' if 'Kitchen' in d['group_name'] else '✦'}}</div><div class="quick-device-text"><strong>{{d['name']}}</strong><span>{{'%.0f'|format(d['watts']*d['quantity']*d['duty_factor'])}} W modeled</span></div>
+      {% if can_edit %}<form method="post" action="/meter/device/{{d['id']}}/toggle"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="back" value="{{meter_back}}"><button type="submit" class="power-switch {% if d['is_on'] %}is-on{% endif %}" aria-label="Turn {{d['name']}} {{'off' if d['is_on'] else 'on'}}" aria-pressed="{{'true' if d['is_on'] else 'false'}}"><span></span></button></form>{% else %}<span class="status-pill">{{'On' if d['is_on'] else 'Off'}}</span>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+  {% if devices|length > 8 %}<p class="quick-footer">Showing 8 of {{devices|length}} devices. <a href="/devices">View all</a></p>{% endif %}
+</section>
+{% else %}
+<div class="meter-onboarding"><span>✦</span><div><strong>Make the meter yours</strong><p>Add a few appliances, then switch them on to see estimated power and running cost.</p></div><a class="btn primary" href="/devices">Add devices</a></div>
+{% endif %}
+<script type="application/json" id="meter-initial">{{meter | tojson}}</script>

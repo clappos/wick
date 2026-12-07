@@ -1,0 +1,18 @@
+/* Wick Forecast Lab: responsive, accessible addition to the existing interface */
+.fl-intro{display:grid;grid-template-columns:2fr 1fr 1.25fr;gap:12px;margin:18px 0}
+.fl-intro>div{background:white;border:1px solid #e6ebdf;border-radius:19px;padding:19px;display:flex;gap:6px;flex-direction:column}
+.fl-intro strong{font-size:22px;letter-spacing:-.05em;color:#1d3f2b}.fl-intro small{color:#7e8f7f;font-size:11px}
+.fl-label{font-size:10px;font-weight:800;letter-spacing:.09em;color:#708975}
+.fl-hero{border-radius:28px;background:radial-gradient(circle at 92% 8%,#376447,transparent 43%),linear-gradient(135deg,#15382a,#1f5037);padding:32px;color:#fff;margin:20px 0;box-shadow:0 17px 40px #173c2524}
+.fl-hero-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;letter-spacing:.08em;font-weight:780;color:#c7dca7}
+.fl-pill{padding:7px 11px;background:#ffffff19;border:1px solid #ffffff27;border-radius:50px;font-size:9px;color:#d7ebcf}
+.fl-hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:end;margin:28px 0 14px}
+.fl-hero-grid p{color:#cbdcca;font-size:13px}.fl-hero-grid h2{font-size:clamp(34px,5vw,59px);letter-spacing:-.06em;line-height:1.08;margin:7px 0 15px;color:#fff}
+.fl-sub,.fl-disclaimer{color:#c0d2c2;font-size:11px;line-height:1.7}
+.fl-hero-aside{background:#ffffff12;border:1px solid #ffffff22;border-radius:18px;padding:21px;display:flex;flex-direction:column;gap:9px}.fl-hero-aside small{font-size:10px;color:#c3d8c4}.fl-hero-aside strong{font-size:30px;letter-spacing:-.04em}.fl-hero-aside strong span{font-size:13px;color:#bddac0}
+.fl-range{height:7px;border-radius:9px;background:#ffffff24;overflow:hidden;margin:25px 0 12px}.fl-range span{height:100%;display:block;border-radius:9px;background:#d4edaa}
+.fl-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}.fl-metrics>.panel{padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}.fl-metrics strong{color:#214b30;font-size:32px;letter-spacing:-.055em}.fl-metrics small{font-size:11px;color:#839585}.fl-unit{font-size:15px}
+.fl-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.fl-two>.panel{min-width:0}.fl-weather{display:flex;flex-direction:column;gap:12px}.fl-weather label{font-size:12px;font-weight:720}.fl-search{display:flex;gap:8px}.fl-search input{flex:1;min-width:0;border:1px solid #dfe8db;border-radius:10px;padding:12px}.fl-cities{display:grid;gap:5px}.fl-place{padding:10px;text-align:left;background:#f3f7f0;color:#25412f;border:1px solid #e2eae0;border-radius:9px;cursor:pointer}.fl-place:hover{background:#e5f0e0}
+.fl-weather form{display:flex}.fl-import{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fl-import input{max-width:100%}.fl-warnings{display:grid;gap:8px;margin:20px 0}.fl-warnings>div{background:#f2f6ec;color:#456349;padding:11px 13px;border-radius:10px;font-size:12px}.fl-small-head{margin-top:22px}.fl-empty h2{font-size:36px;letter-spacing:-.05em;color:#fff}.fl-empty p{color:#cedece;margin-bottom:20px}.fl-empty a{background:#d3e9ae;color:#21432d}
+@media(max-width:740px){.fl-intro{grid-template-columns:repeat(2,minmax(0,1fr))}.fl-intro>div:first-child{grid-column:span 2}.fl-hero{padding:23px}.fl-hero-grid{grid-template-columns:1fr;gap:12px}.fl-metrics{gap:8px}.fl-metrics>.panel{padding:13px}.fl-metrics strong{font-size:24px}.fl-two{grid-template-columns:1fr}.fl-intro>div{padding:15px}}
+@media(max-width:370px){.fl-metrics{grid-template-columns:1fr}.fl-metrics>.panel{padding:18px}}
